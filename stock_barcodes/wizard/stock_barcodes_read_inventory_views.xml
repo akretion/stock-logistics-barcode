@@ -52,6 +52,7 @@
                         >
                             <field name="product_id" />
                             <field name="inventory_quantity" />
+                            <field name="quantity" />
                             <field name="product_uom_id" />
                             <templates>
                                 <t t-name="kanban-box">
@@ -86,22 +87,28 @@
                                         </div>
                                         <div class="row">
                                             <div
-                                                class="col-8 col-md-10 d-flex justify-content-start align-items-center"
+                                                class="col-8 col-md-10 d-flex flex-column justify-content-start align-items-start"
                                             >
+                                            <div>
                                                 <span
-                                                    t-if="record.lot_id.raw_value"
-                                                    class="h3"
-                                                >Lot S/N:&#32;&#32;</span>
+                                                        t-if="record.lot_id.raw_value"
+                                                        class="h3"
+                                                    >Lot S/N:&#32;&#32;</span>
                                                 <field
-                                                    t-if="record.lot_id.raw_value"
-                                                    name="lot_id"
-                                                    class="h2"
-                                                />
-                                            </div>
+                                                        t-if="record.lot_id.raw_value"
+                                                        name="lot_id"
+                                                        class="h2"
+                                                    /></div>
+                                        <div>
+                                                <span>Theoretical qty:&#32;&#32;</span>
+                                                <field name="quantity" />
+                                                       </div>
+                                        </div>
+
                                             <div
                                                 class="col-4 col-md-2 d-flex justify-content-end align-items-center"
                                             >
-                                                <span class="fw-bold mx-3">
+                                                <span class="fw-bold mx-3 h3">
                                                     <field name="inventory_quantity" />
                                                 </span>
                                                 <button
